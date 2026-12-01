@@ -1,0 +1,56 @@
+{
+  "task": "R48-T002",
+  "exercise": "exercises/practice/wordy",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "make": "GNU Make 3.81",
+    "cc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "configlet": "4.0.3",
+    "git_head": "7515d20"
+  },
+  "inputs": {
+    "config_files": {
+      "solution": [
+        "wordy.c",
+        "wordy.h"
+      ],
+      "test": [
+        "test_wordy.c"
+      ],
+      "example": [
+        ".meta/example.c",
+        ".meta/example.h"
+      ]
+    },
+    "maintenance_doc": "docs/maintenance/wordy.md",
+    "reusable_check": "tools/course_checks/r48-t002.py"
+  },
+  "expected": {
+    "two_runs_identical": true,
+    "dropped_uuids": [],
+    "tests_executed": 23,
+    "failures": 0,
+    "ignored": 0,
+    "child_exit_code": 0,
+    "learner_stub_unsolved": true
+  },
+  "actual": {
+    "regeneration": {
+      "source_case_count": 23,
+      "regenerated_case_count": 27,
+      "regenerated_included_count": 23,
+      "regenerated_excluded_count": 4,
+      "two_runs_identical": true,
+      "dropped_uuids": []
+    },
+    "tests_executed": 23,
+    "failures": 0,
+    "ignored": 0,
+    "child_exit_code": 0,
+    "learner_stub_unsolved": true,
+    "stub_files": {
+      "wordy.c": "#include \"wordy.h\"",
+      "wordy.h": "#ifndef WORDY_H\n#define WORDY_H\n\n#include <stdbool.h>\n\nbool answer(const char *question, int *result);\n\n#endif"
+    }
+  }
+}
