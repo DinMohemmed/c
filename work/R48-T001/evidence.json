@@ -1,0 +1,75 @@
+{
+  "task": "R48-T001",
+  "exercise": "exercises/practice/grade-school",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "make": "GNU Make 3.81",
+    "cc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "git_head": "7515d20"
+  },
+  "inputs": {
+    "config_files": {
+      "solution": [
+        "grade_school.c",
+        "grade_school.h"
+      ],
+      "test": [
+        "test_grade_school.c"
+      ],
+      "example": [
+        ".meta/example.c",
+        ".meta/example.h"
+      ]
+    },
+    "excluded_uuids": [
+      "6a03b61e-1211-4783-a3cc-fc7f773fba3f",
+      "a0c7b9b8-0e89-47f8-8b4a-c50f885e79d1",
+      "c125dab7-2a53-492f-a99a-56ad511940d8"
+    ],
+    "counts_before": {
+      "total": 23,
+      "included": 20,
+      "excluded": 3
+    },
+    "counts_after": {
+      "total": 23,
+      "included": 20,
+      "excluded": 3
+    }
+  },
+  "expected": {
+    "tests_executed": 20,
+    "failures": 0,
+    "ignored": 0,
+    "child_exit_code": 0,
+    "learner_stub_unsolved": true
+  },
+  "actual": {
+    "tests_executed": 20,
+    "failures": 0,
+    "ignored": 0,
+    "child_exit_code": 0,
+    "learner_stub_unsolved": true,
+    "rationales": {
+      "6a03b61e-1211-4783-a3cc-fc7f773fba3f": {
+        "description": "A student cannot be added to more than one grade in the sorted roster",
+        "reimplements": "c125dab7-2a53-492f-a99a-56ad511940d8",
+        "comment": "Reimplemented by c7ec1c5e-9ab7-4d3b-be5c-29f2f7a237c5 (test_student_not_added_to_multiple_grades_in_roster); add_student() rejects cross-grade duplicates via student_is_on_roster()."
+      },
+      "a0c7b9b8-0e89-47f8-8b4a-c50f885e79d1": {
+        "description": "A student can only be added to the same grade in the roster once",
+        "reimplements": "c125dab7-2a53-492f-a99a-56ad511940d8",
+        "comment": "Reimplemented by d7982c4f-1602-49f6-a651-620f2614243a (test_student_not_added_to_same_grade_in_roster_more_than_once); add_student() rejects duplicates via student_is_on_roster()."
+      },
+      "c125dab7-2a53-492f-a99a-56ad511940d8": {
+        "description": "A student can't be in two different grades",
+        "reimplements": "",
+        "comment": "Superseded by d7982c4f-1602-49f6-a651-620f2614243a and c7ec1c5e-9ab7-4d3b-be5c-29f2f7a237c5; add_student() enforces uniqueness across grades via student_is_on_roster()."
+      }
+    },
+    "stub_files": {
+      "grade_school.c": "#include \"grade_school.h\"",
+      "grade_school.h": "#ifndef GRADE_SCHOOL_H\n#define GRADE_SCHOOL_H\n\n#include <stddef.h>\n#include <stdint.h>\n\n#define MAX_NAME_LENGTH 20\n#define MAX_STUDENTS 20\n\ntypedef struct {\n   uint8_t grade;\n   char name[MAX_NAME_LENGTH];\n} student_t;\n\ntypedef struct {\n   size_t count;\n   student_t students[MAX_STUDENTS];\n} roster_t;\n\n#endif"
+    }
+  }
+}
