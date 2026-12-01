@@ -1,0 +1,75 @@
+{
+  "task": "R48-T003",
+  "exercise": "exercises/practice/palindrome-products",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "make": "GNU Make 3.81",
+    "cc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "git_head": "7515d20"
+  },
+  "inputs": {
+    "config_files": {
+      "solution": [
+        "palindrome_products.c",
+        "palindrome_products.h"
+      ],
+      "test": [
+        "test_palindrome_products.c"
+      ],
+      "example": [
+        ".meta/example.c",
+        ".meta/example.h"
+      ]
+    },
+    "tests_toml": {
+      "total_cases": 13,
+      "included_count": 13,
+      "excluded_count": 0,
+      "rejecting_uuid": "5cff78fe-cf02-459d-85c2-ce584679f887",
+      "rejecting_description": "find the smallest palindrome from single digit factors"
+    },
+    "mutant": {
+      "target": "   return (n == tail)          /* even length */\n          || (n == tail / 10); /* odd length - discard the middle */",
+      "replacement": "   return (n == tail);",
+      "rejecting_uuid": "5cff78fe-cf02-459d-85c2-ce584679f887",
+      "rejecting_test": "test_smallest_palindrome_from_single_digit_factors",
+      "smallest_diagnostic_input": {
+        "from": 1,
+        "to": 9
+      }
+    }
+  },
+  "expected": {
+    "original": {
+      "returncode": 0,
+      "tests_executed": 13,
+      "failures": 0,
+      "ignored": 0
+    },
+    "mutant": {
+      "returncode_nonzero": true,
+      "rejecting_test_fails": "test_smallest_palindrome_from_single_digit_factors"
+    },
+    "learner_stub_unsolved": true
+  },
+  "actual": {
+    "original": {
+      "returncode": 0,
+      "tests_executed": 13,
+      "failures": 0,
+      "ignored": 0
+    },
+    "mutant": {
+      "returncode": 2,
+      "tests_executed": 13,
+      "failures": 5,
+      "ignored": 0,
+      "rejecting_test_failed": true
+    },
+    "learner_stub_unsolved": true,
+    "stub_files": {
+      "palindrome_products.c": "#include \"palindrome_products.h\"",
+      "palindrome_products.h": "#ifndef PALINDROME_PRODUCTS_H\n#define PALINDROME_PRODUCTS_H\n\n#define MAXERR 100\n\ntypedef struct factors {\n   int factor_a;\n   int factor_b;\n   struct factors *next;\n} factor_t;\n\nstruct product {\n   int smallest;\n   int largest;\n   factor_t *factors_sm;\n   factor_t *factors_lg;\n   char error[MAXERR];\n};\n\ntypedef struct product product_t;\n\nproduct_t *get_palindrome_product(int from, int to);\nvoid free_product(product_t *p);\n\n#endif"
+    }
+  }
+}

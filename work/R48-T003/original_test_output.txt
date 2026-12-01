@@ -1,0 +1,18 @@
+Compiling tests.out
+./test_palindrome_products.c:235:test_smallest_palindrome_from_single_digit_factors:[42mPASS[00m
+./test_palindrome_products.c:236:test_largest_palindrome_from_single_digit_factors:[42mPASS[00m
+./test_palindrome_products.c:238:test_smallest_palindrome_from_double_digit_factors:[42mPASS[00m
+./test_palindrome_products.c:239:test_largest_palindrome_from_double_digit_factors:[42mPASS[00m
+./test_palindrome_products.c:241:test_smallest_palindrome_from_triple_digit_factors:[42mPASS[00m
+./test_palindrome_products.c:242:test_largest_palindrome_from_triple_digit_factors:[42mPASS[00m
+./test_palindrome_products.c:244:test_smallest_palindrome_from_four_digit_factors:[42mPASS[00m
+./test_palindrome_products.c:245:test_largest_palindrome_from_four_digit_factors:[42mPASS[00m
+./test_palindrome_products.c:247:test_empty_result_for_smallest_if_no_palindrome_in_the_range:[42mPASS[00m
+./test_palindrome_products.c:248:test_empty_result_for_largest_if_no_palindrome_in_the_range:[42mPASS[00m
+./test_palindrome_products.c:250:test_error_result_for_smallest_if_min_is_more_than_max:[42mPASS[00m
+./test_palindrome_products.c:251:test_error_result_for_largest_if_min_is_more_than_max:[42mPASS[00m
+./test_palindrome_products.c:253:test_smallest_product_not_using_smallest_factor:[42mPASS[00m
+
+-----------------------
+13 Tests 0 Failures 0 Ignored 
+[42mOK[00m
