@@ -5,7 +5,7 @@
     "python3": "Python 3.15.2",
     "make": "GNU Make 3.81",
     "cc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
-    "git_head": "7515d20"
+    "git_head": "9638501"
   },
   "inputs": {
     "config_files": {
@@ -67,6 +67,7 @@
       "rejecting_test_failed": true
     },
     "learner_stub_unsolved": true,
+    "unchanged_stub_make_test_returncode": 2,
     "stub_files": {
       "palindrome_products.c": "#include \"palindrome_products.h\"",
       "palindrome_products.h": "#ifndef PALINDROME_PRODUCTS_H\n#define PALINDROME_PRODUCTS_H\n\n#define MAXERR 100\n\ntypedef struct factors {\n   int factor_a;\n   int factor_b;\n   struct factors *next;\n} factor_t;\n\nstruct product {\n   int smallest;\n   int largest;\n   factor_t *factors_sm;\n   factor_t *factors_lg;\n   char error[MAXERR];\n};\n\ntypedef struct product product_t;\n\nproduct_t *get_palindrome_product(int from, int to);\nvoid free_product(product_t *p);\n\n#endif"

@@ -64,14 +64,23 @@ def verify_tests_toml() -> dict[str, object]:
     }
 
 
-def verify_learner_stub_unsolved(solution_files: list[str]) -> dict[str, str]:
+def verify_learner_stub_unsolved(solution_files: list[str]) -> tuple[dict[str, str], bool, int]:
     stub_state: dict[str, str] = {}
     for rel in solution_files:
         stub_state[rel] = (EXERCISE_DIR / rel).read_text(encoding="utf-8").strip()
-    assert "get_palindrome_product" not in stub_state.get("palindrome_products.c", ""), (
-        "Learner stub palindrome_products.c appears modified/solved"
+    stub_unmodified = "get_palindrome_product" not in stub_state.get("palindrome_products.c", "")
+
+    with tempfile.TemporaryDirectory(prefix="r48_t003_stub_") as tmp:
+        scratch_dir = Path(tmp) / "palindrome-products"
+        shutil.copytree(EXERCISE_DIR, scratch_dir, symlinks=True)
+        stub_res = run_cmd(["make", "test"], scratch_dir)
+
+    learner_stub_unsolved = stub_unmodified and (stub_res.returncode != 0)
+    assert learner_stub_unsolved, (
+        "Learner stub palindrome_products.c appears modified/solved "
+        f"(unmodified={stub_unmodified}, rc={stub_res.returncode})"
     )
-    return stub_state
+    return stub_state, learner_stub_unsolved, stub_res.returncode
 
 
 def run_in_scratch(config: dict[str, object], mutate: bool) -> dict[str, object]:
@@ -131,7 +140,9 @@ def main() -> int:
     config = json.loads((EXERCISE_DIR / ".meta" / "config.json").read_text(encoding="utf-8"))
 
     toml_summary = verify_tests_toml()
-    stub_state = verify_learner_stub_unsolved(config["files"]["solution"])
+    stub_state, learner_stub_unsolved, stub_rc = verify_learner_stub_unsolved(
+        config["files"]["solution"]
+    )
 
     original = run_in_scratch(config, mutate=False)
     assert original["returncode"] == 0, (
@@ -145,7 +156,10 @@ def main() -> int:
     mutant = run_in_scratch(config, mutate=True)
     assert mutant["returncode"] != 0, "Mutated reference unexpectedly exited 0"
     assert mutant["failures"] > 0, "Mutated reference unexpectedly had 0 failures"
-    assert f"{REJECTING_TEST}:" in mutant["stdout"] and "FAIL" in mutant["stdout"], (
+    rejecting_test_failed = bool(
+        re.search(rf"^.*:{re.escape(REJECTING_TEST)}:.*FAIL", mutant["stdout"], re.MULTILINE)
+    )
+    assert rejecting_test_failed, (
         f"Named rejecting test {REJECTING_TEST} did not fail under mutant"
     )
 
@@ -181,9 +195,10 @@ def main() -> int:
                 "tests_executed": mutant["tests_executed"],
                 "failures": mutant["failures"],
                 "ignored": mutant["ignored"],
-                "rejecting_test_failed": True,
+                "rejecting_test_failed": rejecting_test_failed,
             },
-            "learner_stub_unsolved": True,
+            "learner_stub_unsolved": learner_stub_unsolved,
+            "unchanged_stub_make_test_returncode": stub_rc,
             "stub_files": stub_state,
         },
     }
