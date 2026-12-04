@@ -5,7 +5,7 @@
     "python3": "Python 3.15.2",
     "make": "GNU Make 3.81",
     "cc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
-    "git_head": "7515d20"
+    "git_head": "3ec6b1d"
   },
   "inputs": {
     "config_files": {
@@ -21,12 +21,14 @@
         ".meta/example.h"
       ]
     },
+    "maintenance_doc": "docs/maintenance/grade-school.md",
     "excluded_uuids": [
       "6a03b61e-1211-4783-a3cc-fc7f773fba3f",
       "a0c7b9b8-0e89-47f8-8b4a-c50f885e79d1",
       "c125dab7-2a53-492f-a99a-56ad511940d8"
     ],
     "counts_before": {
+      "source": "git show main:exercises/practice/grade-school/.meta/tests.toml",
       "total": 23,
       "included": 20,
       "excluded": 3
@@ -35,14 +37,16 @@
       "total": 23,
       "included": 20,
       "excluded": 3
-    }
+    },
+    "changed_inclusions": []
   },
   "expected": {
     "tests_executed": 20,
     "failures": 0,
     "ignored": 0,
     "child_exit_code": 0,
-    "learner_stub_unsolved": true
+    "learner_stub_unsolved": true,
+    "unchanged_stub_fails_make_test": true
   },
   "actual": {
     "tests_executed": 20,
@@ -50,6 +54,7 @@
     "ignored": 0,
     "child_exit_code": 0,
     "learner_stub_unsolved": true,
+    "unchanged_stub_make_test_returncode": 2,
     "rationales": {
       "6a03b61e-1211-4783-a3cc-fc7f773fba3f": {
         "description": "A student cannot be added to more than one grade in the sorted roster",
