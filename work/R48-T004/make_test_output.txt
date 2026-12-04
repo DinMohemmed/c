@@ -1,0 +1,14 @@
+Compiling tests.out
+./test_difference_of_squares.c:61:test_square_of_sum_1:[42mPASS[00m
+./test_difference_of_squares.c:62:test_square_of_sum_5:[42mPASS[00m
+./test_difference_of_squares.c:63:test_square_of_sum_100:[42mPASS[00m
+./test_difference_of_squares.c:64:test_sum_of_squares_1:[42mPASS[00m
+./test_difference_of_squares.c:65:test_sum_of_squares_5:[42mPASS[00m
+./test_difference_of_squares.c:66:test_sum_of_squares_100:[42mPASS[00m
+./test_difference_of_squares.c:67:test_difference_of_squares_1:[42mPASS[00m
+./test_difference_of_squares.c:68:test_difference_of_squares_5:[42mPASS[00m
+./test_difference_of_squares.c:69:test_difference_of_squares_100:[42mPASS[00m
+
+-----------------------
+9 Tests 0 Failures 0 Ignored 
+[42mOK[00m

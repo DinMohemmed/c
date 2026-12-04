@@ -1,0 +1,58 @@
+{
+  "task": "R48-T004",
+  "exercise": "exercises/practice/difference-of-squares",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "make": "GNU Make 3.81",
+    "cc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "git_head": "7515d20"
+  },
+  "inputs": {
+    "config_files": {
+      "solution": [
+        "difference_of_squares.c",
+        "difference_of_squares.h"
+      ],
+      "test": [
+        "test_difference_of_squares.c"
+      ],
+      "example": [
+        ".meta/example.c",
+        ".meta/example.h"
+      ]
+    },
+    "tests_toml": {
+      "total_cases": 9,
+      "included_count": 9,
+      "excluded_count": 0
+    }
+  },
+  "expected": {
+    "tests_executed": 9,
+    "failures": 0,
+    "ignored": 0,
+    "child_exit_code": 0,
+    "before_after_outputs_agree": true,
+    "learner_stub_unsolved": true
+  },
+  "actual": {
+    "before": {
+      "returncode": 0,
+      "tests_executed": 9,
+      "failures": 0,
+      "ignored": 0
+    },
+    "after": {
+      "returncode": 0,
+      "tests_executed": 9,
+      "failures": 0,
+      "ignored": 0
+    },
+    "before_after_outputs_agree": true,
+    "learner_stub_unsolved": true,
+    "stub_files": {
+      "difference_of_squares.c": "#include \"difference_of_squares.h\"",
+      "difference_of_squares.h": "#ifndef DIFFERENCE_OF_SQUARES_H\n#define DIFFERENCE_OF_SQUARES_H\n\nunsigned int sum_of_squares(unsigned int number);\nunsigned int square_of_sum(unsigned int number);\nunsigned int difference_of_squares(unsigned int number);\n\n#endif"
+    }
+  }
+}

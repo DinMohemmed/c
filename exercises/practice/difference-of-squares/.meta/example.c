@@ -2,13 +2,14 @@
 
 unsigned int sum_of_squares(unsigned int number)
 {
-   unsigned int sum = 0;
+   unsigned int squares_sum = 0;
 
-   for (unsigned int i = 0; i <= number; i++) {
-      sum += i * i;
+   /* Sum squares of the first N natural numbers (1..number inclusive); 0 returns 0. */
+   for (unsigned int natural = 1; natural <= number; natural++) {
+      squares_sum += natural * natural;
    }
 
-   return sum;
+   return squares_sum;
 }
 
 unsigned int square_of_sum(unsigned int number)
