@@ -1,0 +1,16 @@
+Compiling tests.out
+./test_acronym.c:106:test_null_string:[42mPASS[00m
+./test_acronym.c:107:test_empty_string:[42mPASS[00m
+./test_acronym.c:108:test_basic:[42mPASS[00m
+./test_acronym.c:109:test_lowercase_words:[42mPASS[00m
+./test_acronym.c:110:test_punctuation:[42mPASS[00m
+./test_acronym.c:111:test_all_caps_word:[42mPASS[00m
+./test_acronym.c:112:test_punctuation_without_whitespace:[42mPASS[00m
+./test_acronym.c:113:test_very_long_abbreviation:[42mPASS[00m
+./test_acronym.c:114:test_consecutive_delimiters:[42mPASS[00m
+./test_acronym.c:115:test_apostrophes:[42mPASS[00m
+./test_acronym.c:116:test_underscore_emphasis:[42mPASS[00m
+
+-----------------------
+11 Tests 0 Failures 0 Ignored 
+[42mOK[00m

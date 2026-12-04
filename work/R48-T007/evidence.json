@@ -1,0 +1,53 @@
+{
+  "task": "R48-T007",
+  "exercise": "exercises/practice/acronym",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "make": "GNU Make 3.81",
+    "cc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "git_head": "7515d20"
+  },
+  "inputs": {
+    "config_files": {
+      "solution": [
+        "acronym.c",
+        "acronym.h"
+      ],
+      "test": [
+        "test_acronym.c"
+      ],
+      "example": [
+        ".meta/example.c"
+      ]
+    },
+    "tests_toml": {
+      "total_cases": 9,
+      "included_count": 9,
+      "excluded_count": 0
+    },
+    "hints_file": "exercises/practice/acronym/.docs/hints.md"
+  },
+  "expected": {
+    "tests_executed": 11,
+    "failures": 0,
+    "ignored": 0,
+    "child_exit_code": 0,
+    "micro_example_output": "a-b -> 2\na'b -> 1\n",
+    "learner_stub_unsolved": true
+  },
+  "actual": {
+    "tests_executed": 11,
+    "failures": 0,
+    "ignored": 0,
+    "child_exit_code": 0,
+    "micro_example": {
+      "returncode": 0,
+      "output": "a-b -> 2\na'b -> 1\n"
+    },
+    "learner_stub_unsolved": true,
+    "stub_files": {
+      "acronym.c": "#include \"acronym.h\"",
+      "acronym.h": "#ifndef ACRONYM_H\n#define ACRONYM_H\n\nchar *abbreviate(const char *phrase);\n\n#endif"
+    }
+  }
+}
