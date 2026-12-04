@@ -1,0 +1,60 @@
+{
+  "task": "R48-T006",
+  "exercise": "exercises/practice/triangle",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "make": "GNU Make 3.81",
+    "cc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "git_head": "7515d20"
+  },
+  "inputs": {
+    "config_files": {
+      "solution": [
+        "triangle.c",
+        "triangle.h"
+      ],
+      "test": [
+        "test_triangle.c"
+      ],
+      "example": [
+        ".meta/example.c",
+        ".meta/example.h"
+      ]
+    },
+    "tests_toml": {
+      "total_cases": 21,
+      "included_count": 21,
+      "excluded_count": 0
+    },
+    "reference_source": "exercises/practice/triangle/.meta/example.c",
+    "alternative_source": "work/R48-T006/alternative_triangle.c"
+  },
+  "expected": {
+    "tests_executed": 21,
+    "failures": 0,
+    "ignored": 0,
+    "child_exit_code": 0,
+    "outputs_agree": true,
+    "learner_stub_unsolved": true
+  },
+  "actual": {
+    "reference": {
+      "returncode": 0,
+      "tests_executed": 21,
+      "failures": 0,
+      "ignored": 0
+    },
+    "alternative": {
+      "returncode": 0,
+      "tests_executed": 21,
+      "failures": 0,
+      "ignored": 0
+    },
+    "outputs_agree": true,
+    "learner_stub_unsolved": true,
+    "stub_files": {
+      "triangle.c": "#include \"triangle.h\"",
+      "triangle.h": "#ifndef TRIANGLE_H\n#define TRIANGLE_H\n\ntypedef struct {\n   double a;\n   double b;\n   double c;\n} triangle_t;\n\n#endif"
+    }
+  }
+}
