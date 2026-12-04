@@ -35,6 +35,13 @@ static saddle_points_t *add(saddle_points_t *saddle_points, size_t row,
    return saddle_points;
 }
 
+/*
+ * Complexity: O(columns) worst-case time (scans all elements in `row` when
+ * `candidate` is maximal; O(1) best-case on early exit), O(1) extra space.
+ * Invariant: returns true iff matrix[row][c] <= matrix[row][column] for all
+ * 0 <= c < columns. Called rows * columns times by saddle_points(), giving
+ * O(rows * columns^2) total row-scan work (row, column bounded by int16_t).
+ */
 static bool is_greatest_in_row(int16_t row, int16_t column, size_t columns,
                                uint8_t matrix[][columns])
 {

@@ -1,0 +1,14 @@
+Compiling tests.out
+./test_saddle_points.c:146:test_single_saddle_point:[42mPASS[00m
+./test_saddle_points.c:147:test_empty_matrix_has_no_saddle_points:[42mPASS[00m
+./test_saddle_points.c:148:test_lack_of_saddle_points_when_there_are_none:[42mPASS[00m
+./test_saddle_points.c:149:test_multiple_saddle_points_in_a_column:[42mPASS[00m
+./test_saddle_points.c:150:test_multiple_saddle_points_in_a_row:[42mPASS[00m
+./test_saddle_points.c:151:test_saddle_point_in_bottom_right_corner:[42mPASS[00m
+./test_saddle_points.c:152:test_saddle_points_in_non_square_matrix:[42mPASS[00m
+./test_saddle_points.c:154:test_saddle_points_in_single_column_matrix_are_those_with_the_minimum_value:[42mPASS[00m
+./test_saddle_points.c:156:test_saddle_points_in_single_row_matrix_are_those_with_the_maximum_value:[42mPASS[00m
+
+-----------------------
+9 Tests 0 Failures 0 Ignored 
+[42mOK[00m
