@@ -1,0 +1,93 @@
+{
+  "task": "R48-T009",
+  "exercise": "exercises/practice/complex-numbers",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "make": "GNU Make 3.81",
+    "cc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "git_head": "7515d20"
+  },
+  "inputs": {
+    "config_files": {
+      "solution": [
+        "complex_numbers.c",
+        "complex_numbers.h"
+      ],
+      "test": [
+        "test_complex_numbers.c"
+      ],
+      "example": [
+        ".meta/example.c"
+      ]
+    },
+    "tests_toml": {
+      "total_cases": 40,
+      "included_count": 40,
+      "excluded_count": 0,
+      "named_uuid": "9a2c8de9-f068-4f6f-b41c-82232cc6c33e",
+      "named_description": "Arithmetic -> Addition -> Add purely real numbers"
+    },
+    "runner": "tools/course_checks/r48-t009.py",
+    "maintenance_doc": "docs/maintenance/complex-numbers.md",
+    "failing_mutation": {
+      "target": "   result.real = a.real + b.real;",
+      "replacement": "   result.real = a.real - b.real;",
+      "named_test": "test_add_purely_real_numbers"
+    }
+  },
+  "expected": {
+    "real_reference": {
+      "returncode": 0,
+      "tests_executed": 40,
+      "failures": 0,
+      "ignored": 0
+    },
+    "failing_reference": {
+      "reason": "nonzero-exit",
+      "named_test_fails": "test_add_purely_real_numbers"
+    },
+    "empty_test_selection": {
+      "reason": "zero-test-run",
+      "tests_executed": 0
+    },
+    "learner_stub_unsolved": true,
+    "learner_hashes_unchanged": true
+  },
+  "actual": {
+    "cli_runner_returncode": 0,
+    "real_reference": {
+      "returncode": 0,
+      "tests_executed": 40,
+      "failures": 0,
+      "ignored": 0,
+      "named_case_passed": true,
+      "temp_dir_cleaned": true
+    },
+    "failing_reference": {
+      "reason": "nonzero-exit",
+      "returncode": 2,
+      "tests_executed": 40,
+      "failures": 4,
+      "named_test_failed": true,
+      "temp_dir_cleaned": true
+    },
+    "empty_test_selection": {
+      "reason": "zero-test-run",
+      "returncode": 0,
+      "tests_executed": 0,
+      "temp_dir_cleaned": true
+    },
+    "learner_stub_unsolved": true,
+    "unchanged_stub_make_test_returncode": 2,
+    "learner_hashes_unchanged": true,
+    "file_hashes_sha256": {
+      "complex_numbers.c": "6add712304e9e894465886b59d2a9bf8aa7ff705e3fee9b31196466a10f63d72",
+      "complex_numbers.h": "2c277251d2997bf6473094640c4a3c56a5e85bafef1d3e170416ab343d3d0dbb",
+      "test_complex_numbers.c": "ad2bfef96828854d934da6fa0f515725deeb8cc979afc934bf66203d56e83c10"
+    },
+    "stub_files": {
+      "complex_numbers.c": "#include \"complex_numbers.h\"\n\ncomplex_t c_add(complex_t a, complex_t b)\n{\n   // TODO: implement\n}\n\ncomplex_t c_sub(complex_t a, complex_t b)\n{\n   // TODO: implement\n}\n\ncomplex_t c_mul(complex_t a, complex_t b)\n{\n   // TODO: implement\n}\n\ncomplex_t c_div(complex_t a, complex_t b)\n{\n   // TODO: implement\n}\n\ndouble c_abs(complex_t x)\n{\n   // TODO: implement\n}\n\ncomplex_t c_conjugate(complex_t x)\n{\n   // TODO: implement\n}\n\ndouble c_real(complex_t x)\n{\n   // TODO: implement\n}\n\ndouble c_imag(complex_t x)\n{\n   // TODO: implement\n}\n\ncomplex_t c_exp(complex_t x)\n{\n   // TODO: implement\n}",
+      "complex_numbers.h": "#ifndef COMPLEX_NUMBERS_H\n#define COMPLEX_NUMBERS_H\n\ntypedef struct {\n   double real;\n   double imag;\n} complex_t;\n\ncomplex_t c_add(complex_t a, complex_t b);\ncomplex_t c_sub(complex_t a, complex_t b);\ncomplex_t c_mul(complex_t a, complex_t b);\ncomplex_t c_div(complex_t a, complex_t b);\ndouble c_abs(complex_t x);\ncomplex_t c_conjugate(complex_t x);\ndouble c_real(complex_t x);\ndouble c_imag(complex_t x);\ncomplex_t c_exp(complex_t x);\n\n#endif"
+    }
+  }
+}
