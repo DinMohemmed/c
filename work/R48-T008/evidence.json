@@ -1,0 +1,88 @@
+{
+  "task": "R48-T008",
+  "exercise": "exercises/practice/queen-attack",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "make": "GNU Make 3.81",
+    "cc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "git_head": "7515d20"
+  },
+  "inputs": {
+    "resolved_files": {
+      "solution": [
+        "queen_attack.c",
+        "queen_attack.h"
+      ],
+      "test": [
+        "test_queen_attack.c"
+      ],
+      "example": [
+        ".meta/example.c"
+      ],
+      "editor": []
+    },
+    "tests_toml": {
+      "total_cases": 13,
+      "included_count": 8,
+      "excluded_count": 5
+    },
+    "maintenance_doc": "docs/maintenance/queen-attack.md",
+    "config_checker": "tools/course_checks/r48-t008.py"
+  },
+  "expected": {
+    "real_config_valid": true,
+    "invalid_fixtures_rejected": 3,
+    "tests_executed": 13,
+    "failures": 0,
+    "ignored": 0,
+    "child_exit_code": 0,
+    "learner_stub_unsolved": true
+  },
+  "actual": {
+    "real_config_valid": true,
+    "negative_fixtures": [
+      {
+        "fixture": "missing-reference",
+        "role": "example",
+        "paths": [
+          ".meta/missing_example.c"
+        ],
+        "expected_reason": "missing-example",
+        "actual_reason": "missing-example",
+        "rejected_as_expected": true
+      },
+      {
+        "fixture": "missing-test",
+        "role": "test",
+        "paths": [
+          "test_missing_queen_attack.c"
+        ],
+        "expected_reason": "missing-test",
+        "actual_reason": "missing-test",
+        "rejected_as_expected": true
+      },
+      {
+        "fixture": "outside-exercise",
+        "role": "solution",
+        "paths": [
+          "../outside_queen_attack.c",
+          "queen_attack.h"
+        ],
+        "expected_reason": "outside-exercise",
+        "actual_reason": "outside-exercise",
+        "rejected_as_expected": true
+      }
+    ],
+    "all_fixtures_rejected": true,
+    "tests_executed": 13,
+    "failures": 0,
+    "ignored": 0,
+    "child_exit_code": 0,
+    "learner_stub_unsolved": true,
+    "unchanged_stub_make_test_returncode": 2,
+    "stub_files": {
+      "queen_attack.c": "#include \"queen_attack.h\"",
+      "queen_attack.h": "#ifndef QUEEN_ATTACK_H\n#define QUEEN_ATTACK_H\n\n#include <stdint.h>\n\ntypedef enum { CAN_NOT_ATTACK, CAN_ATTACK, INVALID_POSITION } attack_status_t;\n\ntypedef struct {\n   uint8_t row;\n   uint8_t column;\n} position_t;\n\nattack_status_t can_attack(position_t queen_1, position_t queen_2);\n\n#endif"
+    }
+  }
+}

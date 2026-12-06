@@ -1,0 +1,18 @@
+Compiling tests.out
+./test_queen_attack.c:187:test_invalid_if_on_same_position:[42mPASS[00m
+./test_queen_attack.c:188:test_white_queen_must_have_row_on_board:[42mPASS[00m
+./test_queen_attack.c:189:test_white_queen_must_have_column_on_board:[42mPASS[00m
+./test_queen_attack.c:190:test_black_queen_must_have_row_on_board:[42mPASS[00m
+./test_queen_attack.c:191:test_black_queen_must_have_column_on_board:[42mPASS[00m
+./test_queen_attack.c:192:test_can_not_attack:[42mPASS[00m
+./test_queen_attack.c:193:test_can_attack_on_same_row:[42mPASS[00m
+./test_queen_attack.c:194:test_can_attack_on_same_column:[42mPASS[00m
+./test_queen_attack.c:195:test_can_attack_on_first_diagonal:[42mPASS[00m
+./test_queen_attack.c:196:test_can_attack_on_second_diagonal:[42mPASS[00m
+./test_queen_attack.c:197:test_can_attack_on_third_diagonal:[42mPASS[00m
+./test_queen_attack.c:198:test_can_attack_on_fourth_diagonal:[42mPASS[00m
+./test_queen_attack.c:200:test_cannot_attack_if_falling_diagonals_only_same_when_reflected_across_longest_falling_diagonal:[42mPASS[00m
+
+-----------------------
+13 Tests 0 Failures 0 Ignored 
+[42mOK[00m
