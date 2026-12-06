@@ -1,0 +1,8 @@
+Compiling tests.out
+./test_two_fer.c:43:test_no_name_given:[42mPASS[00m
+./test_two_fer.c:44:test_a_name_given:[42mPASS[00m
+./test_two_fer.c:45:test_another_name_given:[42mPASS[00m
+
+-----------------------
+3 Tests 0 Failures 0 Ignored 
+[42mOK[00m

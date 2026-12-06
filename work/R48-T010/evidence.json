@@ -1,0 +1,82 @@
+{
+  "task": "R48-T010",
+  "exercise": "exercises/practice/two-fer",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "make": "GNU Make 3.81",
+    "cc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "git_head": "7515d20"
+  },
+  "inputs": {
+    "config_files": {
+      "solution": [
+        "two_fer.c",
+        "two_fer.h"
+      ],
+      "test": [
+        "test_two_fer.c"
+      ],
+      "example": [
+        ".meta/example.c",
+        ".meta/example.h"
+      ]
+    },
+    "tests_toml": {
+      "total_cases": 3,
+      "included_count": 3,
+      "excluded_count": 0
+    },
+    "hints_file": "exercises/practice/two-fer/.docs/hints.md",
+    "named_cases": [
+      {
+        "uuid": "1cf3e15a-a3d7-4a87-aeb3-ba1b43bc8dce",
+        "test_function": "test_no_name_given",
+        "name_arg": "NULL",
+        "expected_output": "One for you, one for me."
+      },
+      {
+        "uuid": "b4c6dbb8-b4fb-42c2-bafd-10785abe7709",
+        "test_function": "test_a_name_given",
+        "name_arg": "Alice",
+        "expected_output": "One for Alice, one for me."
+      },
+      {
+        "uuid": "3549048d-1a6e-4653-9a79-b0bda163e8d5",
+        "test_function": "test_another_name_given",
+        "name_arg": "Bob",
+        "expected_output": "One for Bob, one for me."
+      }
+    ]
+  },
+  "expected": {
+    "tests_executed": 3,
+    "failures": 0,
+    "ignored": 0,
+    "child_exit_code": 0,
+    "hints_valid": true,
+    "learner_stub_unsolved": true
+  },
+  "actual": {
+    "tests_executed": 3,
+    "failures": 0,
+    "ignored": 0,
+    "child_exit_code": 0,
+    "named_tests_passed": {
+      "test_no_name_given": true,
+      "test_a_name_given": true,
+      "test_another_name_given": true
+    },
+    "probe_outputs": {
+      "NULL": "One for you, one for me.",
+      "Alice": "One for Alice, one for me.",
+      "Bob": "One for Bob, one for me."
+    },
+    "hints_valid": true,
+    "learner_stub_unsolved": true,
+    "unchanged_stub_make_test_returncode": 2,
+    "stub_files": {
+      "two_fer.c": "#include \"two_fer.h\"",
+      "two_fer.h": "#ifndef TWO_FER_H\n#define TWO_FER_H\n\nvoid two_fer(char *buffer, const char *name);\n\n#endif"
+    }
+  }
+}
